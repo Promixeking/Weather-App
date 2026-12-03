@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eaf4ff">
+  <meta name="description" content="A clear, friendly local weather forecast powered by Open-Meteo.">
+  <title>Weather — a little clarity in your day</title>
+  <link rel="preconnect" href="https://api.open-meteo.com">
+  <link rel="preconnect" href="https://geocoding-api.open-meteo.com">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="app-shell" id="app">
+    <header class="topbar">
+      <a class="brand" href="#app" aria-label="Weather home"><span class="brand-mark" aria-hidden="true">☼</span><span>weather<span class="brand-period">.</span></span></a>
+      <div class="top-actions">
+        <button class="location-button" id="location-button" type="button"><span aria-hidden="true">⌖</span> <span class="location-label">Use my location</span></button>
+        <div class="unit-switch" role="group" aria-label="Temperature unit">
+          <button type="button" data-unit="celsius" aria-pressed="true">°C</button>
+          <button type="button" data-unit="fahrenheit" aria-pressed="false">°F</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="search-area" aria-label="Find a city">
+      <form id="search-form" class="search-form" role="search" autocomplete="off">
+        <label class="sr-only" for="city-search">Search for a city</label>
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="city-search" name="city" type="search" placeholder="Search for a city…" spellcheck="false" aria-autocomplete="list" aria-controls="suggestions" aria-expanded="false">
+        <button class="search-submit" type="submit" aria-label="Search">Search <span aria-hidden="true">↗</span></button>
+        <ul id="suggestions" class="suggestions" role="listbox" aria-label="City suggestions" hidden></ul>
+      </form>
+    </section>
+
+    <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+    <div id="error" class="error-banner" role="alert" aria-live="assertive" hidden>
+      <span class="error-symbol" aria-hidden="true">!</span><span id="error-message"></span>
+      <button id="retry-button" type="button">Try again</button>
+    </div>
+
+    <section id="empty-state" class="empty-state" aria-labelledby="empty-title">
+      <div class="empty-illustration" aria-hidden="true"><span class="empty-sun">☼</span><span class="empty-cloud">☁</span></div>
+      <p class="eyebrow">YOUR DAY, AT A GLANCE</p>
+      <h1 id="empty-title">A little clarity<br>in your day.</h1>
+      <p>Search for a city to see what the sky has in store.</p>
+      <button class="suggested-city" type="button" data-city="London">Try London <span aria-hidden="true">→</span></button>
+    </section>
+
+    <div id="loading" class="loading-state" aria-live="polite" hidden>
+      <div class="skeleton skeleton-heading"></div><div class="skeleton skeleton-hero"></div>
+      <div class="skeleton-grid"><div class="skeleton skeleton-card"></div><div class="skeleton skeleton-card"></div></div>
+      <p>Looking up the sky…</p>
+    </div>
+
+    <div id="weather-content" hidden>
+      <section id="current-card" class="current-card" aria-labelledby="city-name">
+        <div class="current-copy">
+          <p class="eyebrow" id="current-date"></p>
+          <h1 id="city-name"></h1>
+          <p id="location-detail" class="location-detail"></p>
+          <div class="current-condition"><span id="current-icon" class="condition-icon" aria-hidden="true"></span><span id="current-condition-text"></span><span id="day-pill" class="day-pill"></span></div>
+        </div>
+        <div class="current-temperature"><span id="current-temp" class="temperature"></span><span id="current-unit" class="temperature-unit">°C</span></div>
+        <div class="current-metrics">
+          <div class="metric"><span class="metric-icon" aria-hidden="true">◌</span><span class="metric-label">Feels like</span><strong id="feels-like"></strong></div>
+          <div class="metric"><span class="metric-icon" aria-hidden="true">◉</span><span class="metric-label">Humidity</span><strong id="humidity"></strong></div>
+          <div class="metric"><span class="metric-icon" aria-hidden="true">≋</span><span class="metric-label">Wind</span><strong id="wind"></strong></div>
+        </div>
+      </section>
+
+      <section class="forecast-card hourly-card" aria-labelledby="hourly-title">
+        <div class="section-heading"><div><p class="eyebrow">THE NEXT HOURS</p><h2 id="hourly-title">Hourly forecast</h2></div><span class="section-note">Next 24 hours</span></div>
+        <div id="hourly-list" class="hourly-list" tabindex="0" aria-label="Hourly forecast, horizontally scrollable"></div>
+      </section>
+
+      <section class="forecast-card daily-card" aria-labelledby="daily-title">
+        <div class="section-heading"><div><p class="eyebrow">PLAN AHEAD</p><h2 id="daily-title">7-day forecast</h2></div></div>
+        <div id="daily-list" class="daily-list"></div>
+      </section>
+      <footer class="app-footer">Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a></footer>
+    </div>
+  </main>
+  <noscript><p class="noscript">Please enable JavaScript to see the weather forecast.</p></noscript>
+</body>
+</html>
